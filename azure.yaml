@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: ts-agent
+services:
+    foundry-typescript-hosted-agent-sample:
+        project: .
+        host: azure.ai.agent
+        language: docker
+        docker:
+            remoteBuild: true
+        uses:
+            - mimcke-aifoundry
+        container:
+            resources:
+                cpu: "1"
+                memory: 2Gi
+        description: A keyless TypeScript agent implementing the Foundry Responses protocol.
+        displayName: Foundry TypeScript Hosted Agent
+        environmentVariables:
+            - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
+              value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+        kind: hosted
+        name: foundry-typescript-hosted-agent-sample
+        protocols:
+            - protocol: responses
+              version: 1.0.0
+        startupCommand: npm start
+    mimcke-aifoundry:
+        project: ""
+        host: azure.ai.project
+        language: ""
+        endpoint: https://mimcke-aifoundry-resource.services.ai.azure.com/api/projects/mimcke-aifoundry
+infra:
+    provider: microsoft.foundry
+hooks:
+    postdeploy:
+        shell: pwsh
+        run: ./scripts/postdeploy-rbac.ps1

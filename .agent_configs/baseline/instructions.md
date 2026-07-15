@@ -1,0 +1,1 @@
+Evaluate whether the TypeScript hosted agent gives concise, accurate, and helpful answers to general user questions.
